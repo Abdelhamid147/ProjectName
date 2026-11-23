@@ -1,0 +1,15 @@
+<section>
+  <h2>Notifications</h2>
+
+  <button (click)="afficher.set(!afficher())">
+    Afficher / Masquer
+  </button>
+
+  @if (afficher()) {
+    <ul>
+      @for (n of notifications(); track n) {
+        <li>{{ n }}</li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,11 @@
+section {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  border-left: 5px solid #2563eb;
+  margin: 10px;
+}
+
+h2 {
+  color: #1e4775;
+}

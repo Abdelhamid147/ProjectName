@@ -1,0 +1,19 @@
+<section class="card" id="amis">
+
+  <div class="icon">#</div>
+
+  <div>
+    <h2>Liste des amis</h2>
+
+    @for(elt of friendlist(); track elt.email) {
+      <input type="text" [(ngModel)]="elt.name" />
+    }
+
+    <ul>
+      @for(item of friendlist(); track item.email) {
+        <li>{{ item.name }}</li>
+      }
+    </ul>
+
+  </div>
+</section>

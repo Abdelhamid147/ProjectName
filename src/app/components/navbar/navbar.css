@@ -1,0 +1,22 @@
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px;
+  background: white;
+}
+
+button {
+  border: none;
+  background: transparent;
+  color: #1e4775;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 10px 15px;
+}
+
+button:hover {
+  background: #e8f0fa;
+  border-radius: 8px;
+}
