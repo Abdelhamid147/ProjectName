@@ -1,15 +1,15 @@
-<section>
-  <h2>Notifications</h2>
-
-  <button (click)="afficher.set(!afficher())">
-    Afficher / Masquer
-  </button>
-
-  @if (afficher()) {
-    <ul>
-      @for (n of notifications(); track n) {
-        <li>{{ n }}</li>
-      }
-    </ul>
+<section class="card" id="notifications">
+  <div class="icon"></div>
+  <div>
+   <h2>Liste de notifications</h2> 
+    <p>Vous Avez {{notifications().length}} nouvelle notifications</p>
+    <button (click)="shownotif()">Afficher les notifications </button>
+    @if(show()){
+    @for (element of notifications() ; track element)
+    {
+          <p class="notifications">{{element.msg}}</p>
+    }
   }
+
+  </div>
 </section>

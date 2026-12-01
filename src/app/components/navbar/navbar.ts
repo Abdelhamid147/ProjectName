@@ -1,8 +1,10 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { ConfS } from '../../services/conf-s';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
@@ -17,4 +19,7 @@ export class Navbar {
     'Administration'
   ]);
 
+  service = inject(ConfS);
+
+  length = this.service.size();
 }

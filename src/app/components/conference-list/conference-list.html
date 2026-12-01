@@ -1,1 +1,110 @@
-<p>conference-list works!</p>
+
+<section class="section-card conf-section" style="--accent: #0f766e; --accent-soft: #e0f7f5">
+
+  <div class="section-body">
+
+    <!-- En-tête -->
+    <div class="conf-header">
+      <div class="section-icon">#</div>
+
+      <div>
+        <h2>Liste des conférences à venir</h2>
+        <p class="hint">
+          Cliquez sur une conférence pour afficher ses détails.
+        </p>
+      </div>
+    </div>
+
+    <!-- Recherche -->
+    <input
+      class="search"
+      type="text"
+      placeholder="Taper le titre de la conférence"
+    />
+
+    <!-- Liste des conférences -->
+    <div class="grid">
+
+      @for (conf of conferences; track conf.id) {
+
+        @if (conf.date >= today) {
+
+          @let places = conf.maxParticipants - conf.nbParticipants;
+
+          <article class="conf-card">
+
+            <h3 style="text-transform: uppercase;">
+              {{ conf.title }}
+            </h3>
+
+            <p>
+              <strong>Date :</strong>
+              {{ conf.date }}
+            </p>
+
+            <p>
+              <strong>Lieu :</strong>
+              {{ conf.place }}
+            </p>
+
+            <p>
+              <strong>Places restantes :</strong>
+              {{ places }}
+            </p>
+
+            <p class="details">
+              {{ conf.description }}
+            </p>
+
+            <p class="details">
+              Participants : {{ conf.nbParticipants }}
+            </p>
+
+            <!-- Bouton inscription -->
+            <button
+              class="btn"
+              [ngClass]="{
+                'btn-available': places >= 10,
+                'btn-warning': places > 0 && places < 10,
+                'btn-full': places === 0
+              }"
+              [disabled]="places === 0"
+              (click)="conf.nbParticipants = conf.nbParticipants + 1"
+            >
+              S'inscrire
+            </button>
+
+            <!-- Bouton détails -->
+            <button
+              class="btn"
+              (click)="selectConference(conf)"
+            >
+              Voir les détails
+            </button>
+
+          </article>
+
+        }
+
+      } @empty {
+
+        <p class="empty">
+          Aucune conférence n'est enregistrée pour le moment.
+        </p>
+
+      }
+
+    </div>
+
+    <!-- Affichage du composant enfant -->
+    @if (selectedConference) {
+
+      <app-confdetail
+        [conference]="selectedConference">
+      </app-confdetail>
+
+    }
+
+  </div>
+
+</section>

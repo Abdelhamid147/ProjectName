@@ -9,11 +9,13 @@ import { Component, signal } from '@angular/core';
 export class Notifications {
 
   notifications = signal([
-    'Nouvelle conférence disponible',
-    'Votre inscription est confirmée',
-    'Une nouvelle conférence a été ajoutée'
+    {msg:"Nouvelle conférence disponible"},
+    {msg:"Votre inscription est confirmée"},
+    {msg:"Une nouvelle conférence a été ajoutée"}
   ]);
-
-  afficher = signal(true);
+  show=signal(false);
+  shownotif(){
+    this.show.set(!this.show())
+  }
 
 }

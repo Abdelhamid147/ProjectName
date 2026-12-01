@@ -1,5 +1,13 @@
 <nav>
-  @for (item of menu(); track item) {
-    <button>{{ item }}</button>
-  }
+  <!--@for (item of menu(); track item) {
+    <a>{{ item }}</a>
+
+    @if (item === 'Conférences') {
+      <span>({{ length }})</span>
+    }
+  }!-->
+  <a routerLink="Conflist">Conferences</a>
+  <a routerLink="Friends">Friends</a>
+  <a routerLink="Notifications">Notifications</a>
+  <a routerLink="Profile">Profile</a>
 </nav>
